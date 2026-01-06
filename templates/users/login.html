@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block title %}Вход - VIP BET{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 0;
+    }
+    
+    .login-card {
+        background: linear-gradient(135deg, 
+            rgba(26, 26, 46, 0.95) 0%, 
+            rgba(40, 40, 70, 0.95) 100%);
+        border: 3px solid;
+        border-image: linear-gradient(45deg, #D4AF37, #B8860B, #D4AF37) 1;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .login-header {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 1.5rem;
+        text-align: center;
+        border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+    }
+    
+    .login-body {
+        padding: 2rem;
+    }
+    
+    .btn-login {
+        background: linear-gradient(45deg, #D4AF37, #B8860B);
+        color: #000;
+        font-weight: bold;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 10px;
+        font-size: 1.1em;
+        width: 100%;
+        transition: all 0.3s;
+    }
+    
+    .btn-login:hover {
+        background: linear-gradient(45deg, #B8860B, #D4AF37);
+        transform: translateY(-2px);
+    }
+    
+    .forgot-password {
+        color: #D4AF37;
+        text-decoration: none;
+        font-size: 0.9em;
+    }
+    
+    .forgot-password:hover {
+        color: #FFD700;
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h1 class="gold-text mb-2">
+                <i class="fas fa-sign-in-alt me-2"></i>Вход в аккаунт
+            </h1>
+            <p class="text-light mb-0">Войдите, чтобы продолжить</p>
+        </div>
+        
+        <div class="login-body">
+            <form method="post">
+                {% csrf_token %}
+                
+                {% if form.errors %}
+                <div class="alert alert-danger mb-3">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Неверное имя пользователя или пароль
+                </div>
+                {% endif %}
+                
+                <div class="form-group mb-3">
+                    <label class="form-label" for="id_username">
+                        <i class="fas fa-user me-1"></i>Имя пользователя
+                    </label>
+                    <input type="text" name="username" id="id_username" 
+                           class="form-control" 
+                           placeholder="Введите имя пользователя"
+                           required>
+                </div>
+                
+                <div class="form-group mb-4">
+                    <label class="form-label" for="id_password">
+                        <i class="fas fa-lock me-1"></i>Пароль
+                    </label>
+                    <input type="password" name="password" id="id_password" 
+                           class="form-control" 
+                           placeholder="Введите пароль"
+                           required>
+                    <div class="text-end mt-2">
+                        <a href="#" class="forgot-password">
+                            <i class="fas fa-question-circle me-1"></i>Забыли пароль?
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="form-check mb-4">
+                    <input class="form-check-input" type="checkbox" 
+                           name="remember" id="id_remember">
+                    <label class="form-check-label text-light" for="id_remember">
+                        Запомнить меня
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-login mb-3">
+                    <i class="fas fa-sign-in-alt me-2"></i>Войти
+                </button>
+                
+                <div class="text-center">
+                    <p class="text-light mb-0">
+                        Нет аккаунта? 
+                        <a href="{% url 'users:register' %}" class="gold-text">
+                            Зарегистрироваться
+                        </a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
