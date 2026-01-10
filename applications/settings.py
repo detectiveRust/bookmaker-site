@@ -27,9 +27,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-ваш-секретный-ключ-измените-это')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
-
-ALLOWED_HOSTS = ['ulyana1112.pythonanywhere.com', 'www.ulyana1112.pythonanywhere.com', 'localhost', '127.0.0.1']
+DEBUG = True
+ALLOWED_HOSTS = ['ulyana1112.pythonanywhere.com']
 
 
 # Application definition
