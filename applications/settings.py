@@ -29,7 +29,7 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-ваш-секретный-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['username.pythonanywhere.com']
+ALLOWED_HOSTS = ['ulyana1112.pythonanywhere.com', 'www.ulyana1112.pythonanywhere.com', 'localhost', '127.0.0.1']
 
 
 # Application definition
