@@ -15,11 +15,12 @@
             <div class="collapse navbar-collapse" id="navbarMain">
                 <!-- Для мобильной версии - отдельная кнопка выхода -->
 <div class="d-block d-lg-none mt-3">
-    <a href="{% url 'users:logout' %}" 
-       class="btn btn-danger w-100"
-       onclick="return confirm('Вы уверены, что хотите выйти?')">
-        <i class="fas fa-sign-out-alt me-2"></i>Выйти из аккаунта
-    </a>
+    <form method="post" action="{% url 'users:logout' %}" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger w-100" onclick="return confirm('Вы уверены, что хотите выйти?')">
+            <i class="fas fa-sign-out-alt me-2"></i>Выйти из аккаунта
+        </button>
+    </form>
 </div>
                 <!-- Виды спорта -->
                 <ul class="navbar-nav me-auto">
@@ -33,12 +34,12 @@
                             <li><a class="dropdown-item" href="{% url 'matches:match_list_by_sport' sport.id %}">
                                 Все матчи
                             </a></li>
-                            <li><a class="dropdown-item" href="#">
+                            <li><a class="dropdown-item" href="{% url 'core:live_matches' %}">
                                 Live матчи <span class="badge bg-danger">LIVE</span>
                             </a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="#">
-                                <i class="fas fa-star text-warning me-1"></i>Топ события
+                            <li><a class="dropdown-item" href="{% url 'matches:match_list' %}">
+                                <i class="fas fa-star text-warning me-1"></i>Все матчи
                             </a></li>
                         </ul>
                     </li>
@@ -64,12 +65,12 @@
                     </div>
                     
                     <!-- Быстрые действия -->
-                    <div class="btn-group me-3">
-                        <a href="{% url 'payments:deposit' %}" class="btn btn-gold btn-sm">
-                            <i class="fas fa-plus me-1"></i>Пополнить
+                    <div class="btn-group-luxury me-3">
+                        <a href="{% url 'payments:deposit' %}" class="btn btn-gold btn-sm d-flex align-items-center">
+                            <i class="fas fa-plus"></i><span class="ms-1">Пополнить</span>
                         </a>
-                        <a href="{% url 'payments:withdraw' %}" class="btn btn-outline-gold btn-sm">
-                            <i class="fas fa-money-bill-wave me-1"></i>Вывести
+                        <a href="{% url 'payments:withdraw' %}" class="btn btn-outline-gold btn-sm d-flex align-items-center">
+                            <i class="fas fa-money-bill-wave"></i><span class="ms-1">Вывести</span>
                         </a>
                     </div>
                     
@@ -96,16 +97,16 @@
             <i class="fas fa-exchange-alt me-2"></i>Транзакции
         </a></li>
         <li><hr class="dropdown-divider"></li>
-        <li><a class="dropdown-item text-warning" href="#">
-            <i class="fas fa-gem me-2"></i>VIP статус
-        </a></li>
+
         <li><hr class="dropdown-divider"></li>
         <!-- КНОПКА ВЫХОДА -->
         <li>
-            <a class="dropdown-item text-danger" href="{% url 'users:logout' %}" 
-               onclick="return confirm('Вы уверены, что хотите выйти?')">
-                <i class="fas fa-sign-out-alt me-2"></i>Выйти
-            </a>
+            <form method="post" action="{% url 'users:logout' %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="dropdown-item text-danger" style="border: none; background: none; width: 100%; text-align: left; padding: 0.5rem 1rem;" onclick="return confirm('Вы уверены, что хотите выйти?')">
+                    <i class="fas fa-sign-out-alt me-2"></i>Выйти
+                </button>
+            </form>
         </li>
     </ul>
 </div>

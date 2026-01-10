@@ -20,6 +20,7 @@ class Transaction(models.Model):
     
     PAYMENT_METHODS = [
         ('card', 'Банковская карта'),
+        ('stripe', 'Stripe'),
         ('qiwi', 'QIWI'),
         ('yoomoney', 'ЮMoney'),
         ('webmoney', 'WebMoney'),
@@ -35,6 +36,10 @@ class Transaction(models.Model):
     # Для пополнений/выводов
     payment_method = models.CharField(max_length=50, choices=PAYMENT_METHODS, blank=True, verbose_name='Способ оплаты')
     payment_details = models.JSONField(default=dict, blank=True, verbose_name='Детали платежа')
+    
+    # Stripe ID платежа
+    stripe_payment_intent_id = models.CharField(max_length=255, blank=True, null=True, verbose_name='Stripe Payment Intent ID')
+    stripe_charge_id = models.CharField(max_length=255, blank=True, null=True, verbose_name='Stripe Charge ID')
     
     # Связь со ставкой (если это операция со ставкой)
     bet = models.ForeignKey('bets.Bet', on_delete=models.SET_NULL, null=True, blank=True, verbose_name='Ставка')
@@ -54,6 +59,7 @@ class Transaction(models.Model):
         indexes = [
             models.Index(fields=['user', 'status']),
             models.Index(fields=['external_id']),
+            models.Index(fields=['stripe_payment_intent_id']),
         ]
     
     def __str__(self):

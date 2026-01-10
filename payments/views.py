@@ -1,38 +1,102 @@
-from django.shortcuts import render, redirect  # ← добавить redirect
+from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
+from django.conf import settings
 from .models import Transaction
-from .forms import DepositForm, WithdrawalForm
+from .forms import DepositForm, WithdrawalForm, StripeDepositForm
+from .stripe_service import StripePaymentService, convert_to_cents, convert_from_cents
 from .integrations import BankIntegration
 import json
+import stripe
 
 @login_required
-def deposit(request):
-    """Пополнение счета"""
+def stripe_deposit(request):
+    """Пополнение счета через Stripe"""
     if request.method == 'POST':
-        form = DepositForm(request.POST, user=request.user)
+        form = StripeDepositForm(request.POST)
         if form.is_valid():
-            # ... код создания транзакции
+            amount = form.cleaned_data['amount']
+            email = form.cleaned_data.get('email') or request.user.email
             
-            messages.success(request, 'Платеж создан. Перенаправляем на страницу оплаты...')
-            return redirect('payments:payment_success')  # ← будет работать
+            # Создание Payment Intent
+            stripe_service = StripePaymentService()
+            amount_cents = convert_to_cents(amount)
             
-        else:
-            messages.error(request, 'Ошибка при создании платежа. Попробуйте еще раз.')
+            intent = stripe_service.create_payment_intent(
+                user=request.user,
+                amount=amount_cents,
+                currency='usd',
+                description=f"Deposit of ${amount} for {request.user.username}"
+            )
+            
+            if intent:
+                # Создание транзакции в БД
+                transaction = Transaction.objects.create(
+                    user=request.user,
+                    transaction_type='deposit',
+                    amount=amount,
+                    payment_method='stripe',
+                    stripe_payment_intent_id=intent.id,
+                    description=f"Stripe payment: ${amount}",
+                    status='pending',
+                )
+                
+                context = {
+                    'stripe_public_key': settings.STRIPE_PUBLIC_KEY,
+                    'client_secret': intent.client_secret,
+                    'amount': amount,
+                    'transaction_id': transaction.id,
+                    'amount_cents': amount_cents,
+                }
+                return render(request, 'payments/stripe_payment.html', context)
+            else:
+                messages.error(request, 'Ошибка при создании платежа. Попробуйте позже.')
     else:
-        form = DepositForm(user=request.user)
+        form = StripeDepositForm()
     
     context = {
         'form': form,
-        'min_deposit': 100,
-        'max_deposit': 100000,
-        'title': 'Пополнение счета',
+        'title': 'Пополнение через Stripe',
     }
-    return render(request, 'payments/deposit.html', context)
+    return render(request, 'payments/stripe_deposit.html', context)
 
-# ... остальной код
+@login_required
+def stripe_payment_confirm(request):
+    """Подтверждение платежа Stripe"""
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            payment_intent_id = data.get('payment_intent_id')
+            
+            if not payment_intent_id:
+                return JsonResponse({'status': 'error', 'message': 'Payment intent ID required'}, status=400)
+            
+            # Получение статуса платежа
+            stripe_service = StripePaymentService()
+            intent_status = stripe_service.get_payment_intent_status(payment_intent_id)
+            
+            if intent_status and intent_status['status'] == 'succeeded':
+                # Обновление транзакции
+                try:
+                    transaction = Transaction.objects.get(stripe_payment_intent_id=payment_intent_id)
+                    transaction.complete({'stripe_status': 'succeeded'})
+                    
+                    return JsonResponse({
+                        'status': 'success',
+                        'message': 'Payment successful',
+                        'transaction_id': transaction.id
+                    })
+                except Transaction.DoesNotExist:
+                    return JsonResponse({'status': 'error', 'message': 'Transaction not found'}, status=404)
+            else:
+                return JsonResponse({'status': 'error', 'message': 'Payment not confirmed'}, status=400)
+                
+        except json.JSONDecodeError:
+            return JsonResponse({'status': 'error', 'message': 'Invalid JSON'}, status=400)
+    
+    return JsonResponse({'status': 'error', 'message': 'Method not allowed'}, status=405)
 
 @login_required
 def deposit(request):
@@ -40,18 +104,23 @@ def deposit(request):
     if request.method == 'POST':
         form = DepositForm(request.POST, user=request.user)
         if form.is_valid():
+            payment_method = form.cleaned_data['payment_method']
+            
+            if payment_method == 'stripe':
+                return redirect('payments:stripe_deposit')
+            
             # Создание транзакции
             transaction = Transaction.objects.create(
                 user=request.user,
                 transaction_type='deposit',
                 amount=form.cleaned_data['amount'],
-                payment_method=form.cleaned_data['payment_method'],
+                payment_method=payment_method,
                 payment_details={
                     'card_number': form.cleaned_data.get('card_number', ''),
                     'phone': form.cleaned_data.get('phone', ''),
                     'wallet': form.cleaned_data.get('wallet', ''),
                 },
-                description=f"Пополнение через {form.cleaned_data['payment_method']}",
+                description=f"Пополнение через {payment_method}",
             )
             
             # Интеграция с банком (в реальном проекте здесь будет вызов API)
@@ -148,6 +217,49 @@ def transaction_history(request):
         'title': 'История транзакций',
     }
     return render(request, 'payments/transactions.html', context)
+
+@csrf_exempt
+def stripe_webhook(request):
+    """Webhook для обработки событий Stripe"""
+    if request.method == 'POST':
+        try:
+            payload = request.body
+            sig_header = request.META.get('HTTP_STRIPE_SIGNATURE', '')
+            
+            stripe_service = StripePaymentService()
+            event = stripe_service.verify_webhook_signature(payload, sig_header)
+            
+            if not event:
+                return JsonResponse({'status': 'error', 'message': 'Invalid signature'}, status=400)
+            
+            # Обработка разных типов событий
+            if event['type'] == 'payment_intent.succeeded':
+                payment_intent = event['data']['object']
+                
+                try:
+                    transaction = Transaction.objects.get(stripe_payment_intent_id=payment_intent['id'])
+                    transaction.complete({'stripe_charge_id': payment_intent.get('charges', {}).get('data', [{}])[0].get('id', '')})
+                    return JsonResponse({'status': 'success'})
+                except Transaction.DoesNotExist:
+                    return JsonResponse({'status': 'error', 'message': 'Transaction not found'}, status=404)
+            
+            elif event['type'] == 'payment_intent.payment_failed':
+                payment_intent = event['data']['object']
+                
+                try:
+                    transaction = Transaction.objects.get(stripe_payment_intent_id=payment_intent['id'])
+                    transaction.fail(payment_intent.get('last_payment_error', {}).get('message', 'Payment failed'))
+                    return JsonResponse({'status': 'success'})
+                except Transaction.DoesNotExist:
+                    return JsonResponse({'status': 'error', 'message': 'Transaction not found'}, status=404)
+            
+            return JsonResponse({'status': 'success'})
+            
+        except Exception as e:
+            print(f"Webhook error: {str(e)}")
+            return JsonResponse({'status': 'error', 'message': str(e)}, status=400)
+    
+    return JsonResponse({'status': 'error', 'message': 'Method not allowed'}, status=405)
 
 @csrf_exempt
 def bank_callback(request):

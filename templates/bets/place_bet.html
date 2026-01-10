@@ -161,18 +161,18 @@
                         </div>
                         
                         <!-- Быстрые суммы -->
-                        <div class="d-flex gap-2 mt-3">
+                        <div class="d-flex flex-wrap gap-2 mt-3">
                             <button type="button" class="btn btn-outline-gold btn-sm quick-amount" data-amount="100">
-                                100 ₽
+                                <i class="fas fa-plus me-1"></i>100 ₽
                             </button>
                             <button type="button" class="btn btn-outline-gold btn-sm quick-amount" data-amount="500">
-                                500 ₽
+                                <i class="fas fa-plus me-1"></i>500 ₽
                             </button>
                             <button type="button" class="btn btn-outline-gold btn-sm quick-amount" data-amount="1000">
-                                1000 ₽
+                                <i class="fas fa-plus me-1"></i>1000 ₽
                             </button>
                             <button type="button" class="btn btn-outline-gold btn-sm quick-amount" data-amount="5000">
-                                5000 ₽
+                                <i class="fas fa-plus me-1"></i>5000 ₽
                             </button>
                         </div>
                     </div>
@@ -200,14 +200,19 @@
                     </div>
                     
                     <!-- Кнопка подтверждения -->
-                    <button type="submit" class="btn btn-gold w-100 py-3 fs-5 fw-bold" id="submitBtn">
-                        <i class="fas fa-bolt me-2"></i>Подтвердить ставку
-                    </button>
+                    <div class="d-flex gap-3 mt-4">
+                        <button type="submit" class="btn btn-gold w-100 py-4 fs-5 fw-bold btn-ripple" id="submitBtn">
+                            <i class="fas fa-bolt me-2"></i>Подтвердить ставку
+                        </button>
+                        <a href="{% url 'matches:match_detail' match.id %}" class="btn btn-outline-gold w-100 py-4 fs-5 fw-bold">
+                            <i class="fas fa-arrow-left me-2"></i>Отмена
+                        </a>
+                    </div>
                     
-                    <div class="text-center mt-3">
+                    <div class="text-center mt-4">
                         <small class="text-muted">
                             Нажимая кнопку, вы подтверждаете, что ознакомлены с 
-                            <a href="{% url 'core:rules' %}" class="gold-text">правилами</a>
+                            <a href="{% url 'core:rules' %}" class="gold-text text-decoration-none">правилами и условиями</a>
                         </small>
                     </div>
                 </form>

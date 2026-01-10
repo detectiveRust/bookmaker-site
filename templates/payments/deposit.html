@@ -51,21 +51,21 @@
                                 </div>
                                 
                                 <!-- Быстрые суммы -->
-                                <div class="d-flex flex-wrap gap-2 mt-3">
+                                <div class="d-flex flex-wrap gap-2 mt-4">
                                     <button type="button" class="btn btn-outline-gold quick-amount" data-amount="100">
-                                        100 ₽
+                                        <i class="fas fa-plus me-1"></i>100 ₽
                                     </button>
                                     <button type="button" class="btn btn-outline-gold quick-amount" data-amount="500">
-                                        500 ₽
+                                        <i class="fas fa-plus me-1"></i>500 ₽
                                     </button>
                                     <button type="button" class="btn btn-outline-gold quick-amount" data-amount="1000">
-                                        1000 ₽
+                                        <i class="fas fa-plus me-1"></i>1000 ₽
                                     </button>
                                     <button type="button" class="btn btn-outline-gold quick-amount" data-amount="5000">
-                                        5000 ₽
+                                        <i class="fas fa-plus me-1"></i>5000 ₽
                                     </button>
                                     <button type="button" class="btn btn-outline-gold quick-amount" data-amount="10000">
-                                        10,000 ₽
+                                        <i class="fas fa-plus me-1"></i>10,000 ₽
                                     </button>
                                 </div>
                             </div>
@@ -74,48 +74,89 @@
                             <div class="mb-4">
                                 <label class="form-label text-light mb-3">Способ оплаты</label>
                                 <div class="row g-3">
+                                    <!-- Stripe -->
+                                    <div class="col-md-4">
+                                        <div class="payment-method luxury-card p-4 text-center cursor-pointer transition-all" data-method="stripe">
+                                            <div class="mb-3">
+                                                <i class="fas fa-lock fa-3x text-success"></i>
+                                            </div>
+                                            <div class="fw-bold mb-1">Stripe</div>
+                                            <small class="text-muted">Карта (Int'l)</small>
+                                        </div>
+                                    </div>
+                                    
                                     <!-- Банковская карта -->
                                     <div class="col-md-4">
-                                        <div class="payment-method text-center p-3" data-method="card">
-                                            <div class="mb-2">
-                                                <i class="fas fa-credit-card fa-2x text-primary"></i>
+                                        <div class="payment-method luxury-card p-4 text-center cursor-pointer transition-all" data-method="card">
+                                            <div class="mb-3">
+                                                <i class="fas fa-credit-card fa-3x text-primary"></i>
                                             </div>
-                                            <div class="fw-bold">Карта</div>
+                                            <div class="fw-bold mb-1">Карта</div>
                                             <small class="text-muted">Visa/Mastercard</small>
                                         </div>
                                     </div>
                                     
                                     <!-- QIWI -->
                                     <div class="col-md-4">
-                                        <div class="payment-method text-center p-3" data-method="qiwi">
-                                            <div class="mb-2">
-                                                <i class="fas fa-mobile-alt fa-2x text-warning"></i>
+                                        <div class="payment-method luxury-card p-4 text-center cursor-pointer transition-all" data-method="qiwi">
+                                            <div class="mb-3">
+                                                <i class="fas fa-mobile-alt fa-3x text-warning"></i>
                                             </div>
-                                            <div class="fw-bold">QIWI</div>
+                                            <div class="fw-bold mb-1">QIWI</div>
                                             <small class="text-muted">Кошелек</small>
                                         </div>
                                     </div>
                                     
                                     <!-- ЮMoney -->
                                     <div class="col-md-4">
-                                        <div class="payment-method text-center p-3" data-method="yoomoney">
-                                            <div class="mb-2">
-                                                <i class="fas fa-gem fa-2x text-danger"></i>
+                                        <div class="payment-method luxury-card p-4 text-center cursor-pointer transition-all" data-method="yoomoney">
+                                            <div class="mb-3">
+                                                <i class="fas fa-gem fa-3x text-danger"></i>
                                             </div>
-                                            <div class="fw-bold">ЮMoney</div>
+                                            <div class="fw-bold mb-1">ЮMoney</div>
                                             <small class="text-muted">Быстрый перевод</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- WebMoney -->
+                                    <div class="col-md-4">
+                                        <div class="payment-method luxury-card p-4 text-center cursor-pointer transition-all" data-method="webmoney">
+                                            <div class="mb-3">
+                                                <i class="fas fa-wallet fa-3x text-info"></i>
+                                            </div>
+                                            <div class="fw-bold mb-1">WebMoney</div>
+                                            <small class="text-muted">Электронные деньги</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Криптовалюта -->
+                                    <div class="col-md-4">
+                                        <div class="payment-method luxury-card p-4 text-center cursor-pointer transition-all" data-method="crypto">
+                                            <div class="mb-3">
+                                                <i class="fas fa-bitcoin fa-3x text-warning"></i>
+                                            </div>
+                                            <div class="fw-bold mb-1">Крипто</div>
+                                            <small class="text-muted">BTC/ETH/USDT</small>
                                         </div>
                                     </div>
                                 </div>
                                 
                                 <!-- Скрытое поле для способа оплаты -->
-                                <input type="hidden" name="payment_method" id="paymentMethod" value="card">
+                                <input type="hidden" name="payment_method" id="paymentMethod" value="stripe">
                             </div>
                             
                             <!-- Дополнительные поля (появляются в зависимости от метода) -->
                             <div id="additionalFields">
+                                <!-- Поля для Stripe (скрыты, т.к. используется отдельная форма) -->
+                                <div class="payment-fields stripe-fields" style="display: none;">
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        Вы будете перенаправлены на безопасную форму оплаты Stripe
+                                    </div>
+                                </div>
+                                
                                 <!-- Поля для карты -->
-                                <div class="payment-fields card-fields">
+                                <div class="payment-fields card-fields" style="display: none;">
                                     <div class="row mb-3">
                                         <div class="col-md-12">
                                             <label class="form-label text-light">Номер карты</label>
@@ -148,6 +189,48 @@
                                 
                                 <!-- Поля для QIWI -->
                                 <div class="payment-fields qiwi-fields" style="display: none;">
+                                    <div class="mb-3">
+                                        <label class="form-label text-light">Номер телефона QIWI</label>
+                                        <input type="tel" 
+                                               name="phone"
+                                               class="form-control"
+                                               placeholder="+7 (999) 999-99-99">
+                                    </div>
+                                </div>
+                                
+                                <!-- Поля для ЮMoney -->
+                                <div class="payment-fields yoomoney-fields" style="display: none;">
+                                    <div class="mb-3">
+                                        <label class="form-label text-light">Номер кошелька</label>
+                                        <input type="text" 
+                                               name="wallet"
+                                               class="form-control"
+                                               placeholder="4100XXXXXXXXXX">
+                                    </div>
+                                </div>
+                                
+                                <!-- Поля для WebMoney -->
+                                <div class="payment-fields webmoney-fields" style="display: none;">
+                                    <div class="mb-3">
+                                        <label class="form-label text-light">Номер кошелька WebMoney</label>
+                                        <input type="text" 
+                                               name="wallet"
+                                               class="form-control"
+                                               placeholder="Z123456789012">
+                                    </div>
+                                </div>
+                                
+                                <!-- Поля для Криптовалюты -->
+                                <div class="payment-fields crypto-fields" style="display: none;">
+                                    <div class="mb-3">
+                                        <label class="form-label text-light">Адрес кошелька</label>
+                                        <input type="text" 
+                                               name="wallet"
+                                               class="form-control"
+                                               placeholder="1A1z7agoat...">
+                                    </div>
+                                </div>
+                            </div>
                                     <div class="mb-3">
                                         <label class="form-label text-light">Номер телефона QIWI</label>
                                         <input type="tel" 
@@ -327,8 +410,6 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     });
-    
-    // Быстрые суммы
     document.querySelectorAll('.quick-amount').forEach(btn => {
         btn.addEventListener('click', function() {
             // Снимаем активный класс со всех
@@ -385,7 +466,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Инициализация
     updateAmountDisplay();
     
-    // Выбираем первый способ оплаты по умолчанию
+    // Выбираем первый способ оплаты по умолчанию (Stripe)
     if (paymentMethods.length > 0) {
         paymentMethods[0].click();
     }
@@ -398,6 +479,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Подтверждение при отправке
     document.getElementById('depositForm').addEventListener('submit', function(e) {
         const amount = parseInt(amountInput.value) || 0;
+        const method = paymentMethodInput.value;
         const min = parseInt('{{ min_deposit }}') || 100;
         const max = parseInt('{{ max_deposit }}') || 100000;
         
@@ -410,6 +492,12 @@ document.addEventListener('DOMContentLoaded', function() {
         if (amount > max) {
             e.preventDefault();
             alert('Максимальная сумма пополнения: ' + max + ' ₽');
+            return;
+        }
+        
+        // Если выбран Stripe, перенаправляем на форму Stripe
+        if (method === 'stripe') {
+            // Форма будет обработана на сервере, который перенаправит на stripe-deposit
             return;
         }
         

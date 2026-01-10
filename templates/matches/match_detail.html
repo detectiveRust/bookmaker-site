@@ -3,102 +3,105 @@
 {% block title %}{{ match.team1 }} vs {{ match.team2 }} - VIP BET{% endblock %}
 
 {% block content %}
-<div class="container">
-    <div class="row">
-        <div class="col-lg-8">
-            <!-- Информация о матче -->
-            <div class="luxury-card p-4 mb-4">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <div>
-                        <h1 class="gold-text mb-2">
-                            <i class="fas fa-{{ match.sport.icon }} me-2"></i>
-                            {{ match.team1 }} vs {{ match.team2 }}
-                        </h1>
-                        <p class="text-light mb-0">
-                            {{ match.league }} • {{ match.start_time|date:"d.m.Y H:i" }}
-                            {% if match.status == 'live' %}
-                            <span class="badge bg-danger ms-2">LIVE</span>
-                            {% endif %}
-                        </p>
-                    </div>
-                    <a href="{% url 'matches:match_list_by_sport' match.sport.id %}" 
-                       class="btn btn-outline-gold">
-                        <i class="fas fa-arrow-left me-1"></i>Назад
-                    </a>
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+            <!-- Кнопка назад -->
+            <div class="mb-3">
+                <a href="{% url 'matches:match_list_by_sport' match.sport.id %}" 
+                   class="btn btn-outline-gold btn-sm">
+                    <i class="fas fa-arrow-left me-1"></i>Назад к матчам
+                </a>
+            </div>
+            
+            <!-- Основная карточка матча -->
+            <div class="luxury-card p-5 mb-4">
+                <!-- Заголовок -->
+                <div class="text-center mb-5 pb-4" style="border-bottom: 2px solid rgba(212, 175, 55, 0.3);">
+                    <h1 class="gold-text mb-3" style="font-size: 2.5rem; letter-spacing: 2px;">
+                        <i class="fas fa-{{ match.sport.icon }} me-3"></i>{{ match.league }}
+                    </h1>
+                    <p class="text-light fs-5 mb-1">{{ match.start_time|date:"d.m.Y • H:i" }}</p>
+                    {% if match.status == 'live' %}
+                    <span class="badge bg-danger fs-6">
+                        <i class="fas fa-circle blink" style="animation: blink 1s infinite;"></i> LIVE
+                    </span>
+                    {% endif %}
                 </div>
                 
-                <!-- Статус матча -->
-                <div class="row mb-4">
-                    <div class="col-md-6">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="me-3">
-                                <div class="team-name fw-bold fs-5">{{ match.team1 }}</div>
-                                {% if match.team1_logo %}
-                                <img src="{{ match.team1_logo }}" alt="{{ match.team1 }}" height="50">
-                                {% endif %}
-                            </div>
-                            <div class="ms-auto">
-                                <div class="coefficient-lg" 
-                                     onclick="placeBet('team1', {{ match.coefficient_team1 }})">
-                                    {{ match.coefficient_team1 }}
-                                </div>
-                            </div>
+                <!-- Основной матч -->
+                <div class="row align-items-center mb-5">
+                    <!-- Первая команда -->
+                    <div class="col-md-4 text-center">
+                        <div class="mb-3">
+                            {% if match.team1_logo %}
+                            <img src="{{ match.team1_logo }}" alt="{{ match.team1 }}" class="team-logo img-fluid mb-3" loading="lazy">
+                            {% else %}
+                            <i class="fas fa-shield-alt team-logo-placeholder mb-3"></i>
+                            {% endif %}
                         </div>
+                        
+                        <!-- Коэффициент первой команды -->
+                        <div class="coefficient-box mb-3" style="font-size: 2.5rem; padding: 30px 20px;">
+                            {{ match.coefficient_team1 }}
+                        </div>
+                        
+                        <h2 class="text-light" style="font-size: 1.8rem;">{{ match.team1 }}</h2>
                     </div>
                     
-                    <div class="col-md-6">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="me-3">
-                                <div class="team-name fw-bold fs-5">{{ match.team2 }}</div>
-                                {% if match.team2_logo %}
-                                <img src="{{ match.team2_logo }}" alt="{{ match.team2 }}" height="50">
-                                {% endif %}
-                            </div>
-                            <div class="ms-auto">
-                                <div class="coefficient-lg"
-                                     onclick="placeBet('team2', {{ match.coefficient_team2 }})">
-                                    {{ match.coefficient_team2 }}
-                                </div>
-                            </div>
+                    <!-- Разделитель VS -->
+                    <div class="col-md-2 text-center" style="border-left: 2px solid rgba(212, 175, 55, 0.3); border-right: 2px solid rgba(212, 175, 55, 0.3);">
+                        <h3 class="gold-text" style="font-size: 2.5rem; margin: 0;">VS</h3>
+                    </div>
+                    
+                    <!-- Вторая команда -->
+                    <div class="col-md-4 text-center">
+                        <div class="mb-3">
+                            {% if match.team2_logo %}
+                            <img src="{{ match.team2_logo }}" alt="{{ match.team2 }}" class="team-logo img-fluid mb-3" loading="lazy">
+                            {% else %}
+                            <i class="fas fa-shield-alt team-logo-placeholder mb-3"></i>
+                            {% endif %}
                         </div>
+                        
+                        <!-- Коэффициент второй команды -->
+                        <div class="coefficient-box mb-3" style="font-size: 2.5rem; padding: 30px 20px;">
+                            {{ match.coefficient_team2 }}
+                        </div>
+                        
+                        <h2 class="text-light" style="font-size: 1.8rem;">{{ match.team2 }}</h2>
                     </div>
                 </div>
                 
-                {% if match.coefficient_draw %}
-                <div class="text-center mb-4">
-                    <div class="d-inline-block">
-                        <span class="text-light me-3">Ничья:</span>
-                        <span class="coefficient-lg"
-                              onclick="placeBet('draw', {{ match.coefficient_draw }})">
-                            {{ match.coefficient_draw }}
-                        </span>
-                    </div>
-                </div>
-                {% endif %}
-                
-                <!-- Тоталы -->
-                {% if match.total_over and match.total_under %}
-                <div class="row mb-4">
-                    <div class="col-md-6">
-                        <div class="text-center p-3">
-                            <div class="text-light mb-2">Тотал больше</div>
-                            <div class="coefficient-lg"
-                                 onclick="placeBet('total_over', {{ match.total_over }})">
-                                {{ match.total_over }}
-                            </div>
+                <!-- Дополнительные коэффициенты -->
+                <div class="row g-3 mb-4">
+                    {% if match.coefficient_draw %}
+                    <div class="col-md-4 col-sm-6">
+                        <div class="coefficient-card text-center">
+                            <div class="coefficient-box">{{ match.coefficient_draw }}</div>
+                            <small class="text-light">Ничья</small>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="text-center p-3">
-                            <div class="text-light mb-2">Тотал меньше</div>
-                            <div class="coefficient-lg"
-                                 onclick="placeBet('total_under', {{ match.total_under }})">
-                                {{ match.total_under }}
-                            </div>
+                    {% endif %}
+                    
+                    {% if match.total_over %}
+                    <div class="col-md-4 col-sm-6">
+                        <div class="coefficient-card text-center">
+                            <div class="coefficient-box">{{ match.total_over }}</div>
+                            <small class="text-light">Тотал больше</small>
                         </div>
                     </div>
+                    {% endif %}
+                    
+                    {% if match.total_under %}
+                    <div class="col-md-4 col-sm-6">
+                        <div class="coefficient-card text-center">
+                            <div class="coefficient-box">{{ match.total_under }}</div>
+                            <small class="text-light">Тотал меньше</small>
+                        </div>
+                    </div>
+                    {% endif %}
                 </div>
-                {% endif %}
             </div>
             
             <!-- Форма ставки -->
@@ -315,6 +318,39 @@
 
 {% block extra_css %}
 <style>
+    /* Коэффициенты */
+    .coefficient-box {
+        background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+        color: #000;
+        padding: 25px 20px;
+        border-radius: 15px;
+        font-size: 2rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        min-width: 90px;
+        box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+    }
+    
+    .coefficient-box:hover {
+        transform: scale(1.08) translateY(-5px);
+        box-shadow: 0 12px 35px rgba(212, 175, 55, 0.5);
+    }
+    
+    .coefficient-card {
+        padding: 20px;
+        background: rgba(212, 175, 55, 0.05);
+        border: 2px solid rgba(212, 175, 55, 0.2);
+        border-radius: 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .coefficient-card:hover {
+        background: rgba(212, 175, 55, 0.1);
+        border-color: rgba(212, 175, 55, 0.5);
+    }
+    
     .coefficient-lg {
         background: linear-gradient(45deg, #D4AF37, #B8860B);
         color: #000;
@@ -358,6 +394,15 @@
         padding: 5px 15px;
         border-radius: 20px;
         font-weight: bold;
+    }
+    
+    @keyframes blink {
+        0%, 50% {
+            opacity: 1;
+        }
+        51%, 100% {
+            opacity: 0.3;
+        }
     }
 </style>
 {% endblock %}

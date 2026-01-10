@@ -314,3 +314,199 @@
     0% { transform: translateY(-100%); }
     100% { transform: translateY(100vh); }
 }
+
+/* ===== ПРЕМИУМ КНОПКИ ===== */
+
+/* Кнопка с иконой и текстом */
+.btn-icon-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Группа кнопок */
+.btn-group-luxury {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Кнопка с пульсирующим эффектом */
+.btn-pulse {
+    animation: buttonPulse 2s ease-in-out infinite;
+}
+
+@keyframes buttonPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+    }
+}
+
+/* Кнопка с tooltip */
+.btn-tooltip {
+    position: relative;
+}
+
+.btn-tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(212, 175, 55, 0.95);
+    color: #000;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.btn-tooltip::before {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid rgba(212, 175, 55, 0.95);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+
+.btn-tooltip:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+.btn-tooltip:hover::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Кнопка с загрузкой */
+.btn-loading {
+    position: relative;
+    color: transparent;
+}
+
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s linear infinite;
+}
+
+/* Кнопка Toggle */
+.btn-toggle {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-toggle.active {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%) !important;
+    color: #000 !important;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.6) !important;
+}
+
+/* Кнопка с бейджем */
+.btn-badge-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+.btn-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--danger);
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.4);
+}
+
+/* Кнопка Ripple эффект */
+.btn-ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-ripple::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-ripple:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Минимальная кнопка */
+.btn-minimal {
+    background: transparent;
+    color: var(--gold);
+    border: none;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-minimal:hover {
+    border-bottom-color: var(--gold);
+    color: var(--light-gold);
+}
+
+/* Блочная кнопка */
+.btn-block {
+    width: 100%;
+    display: block;
+    text-align: center;
+}
+
+/* Кнопка с иконкой слева */
+.btn-icon-left i {
+    margin-right: 10px;
+}
+
+/* Кнопка с иконкой справа */
+.btn-icon-right i {
+    margin-right: 0;
+    margin-left: 10px;
+}

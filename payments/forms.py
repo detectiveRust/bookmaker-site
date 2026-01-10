@@ -1,9 +1,33 @@
 from django import forms
 from .models import Transaction
 
+class StripeDepositForm(forms.Form):
+    """Форма для пополнения счета через Stripe"""
+    
+    amount = forms.DecimalField(
+        min_value=1,
+        max_value=999999,
+        label='Сумма пополнения (USD)',
+        widget=forms.NumberInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Введите сумму',
+            'step': '0.01',
+            'id': 'id_amount'
+        })
+    )
+    
+    email = forms.EmailField(
+        required=False,
+        label='Email для квитанции',
+        widget=forms.EmailInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'your@email.com'
+        })
+    )
+
 class DepositForm(forms.Form):
     PAYMENT_CHOICES = [
-        ('card', '💳 Банковская карта'),
+        ('stripe', '💳 Stripe (Карта)'),
         ('qiwi', '🥝 QIWI кошелек'),
         ('yoomoney', '💎 ЮMoney'),
         ('webmoney', 'W WebMoney'),

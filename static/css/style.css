@@ -56,36 +56,199 @@ body {
     }
 }
 
-/* Кнопки */
-.btn-gold {
-    background: linear-gradient(45deg, var(--dark-gold), var(--gold));
-    color: white;
+/* Кнопки - Базовые стили */
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 12px 28px;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
     border: none;
+}
+
+.btn i {
+    margin-right: 8px;
+}
+
+/* Кнопка Gold */
+.btn-gold {
+    background: linear-gradient(135deg, var(--dark-gold) 0%, var(--gold) 50%, var(--light-gold) 100%);
+    background-size: 200% 200%;
+    color: #000;
     font-weight: bold;
-    padding: 10px 25px;
-    border-radius: 8px;
-    transition: all 0.3s;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+}
+
+.btn-gold::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    transform: rotate(45deg);
+    animation: buttonShine 3s infinite;
 }
 
 .btn-gold:hover {
-    background: linear-gradient(45deg, var(--gold), var(--light-gold));
-    color: var(--text-dark);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+    background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 50%, #FFFF99 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 0.6s ease;
+    color: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
+.btn-gold:active {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+.btn-gold:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Кнопка Outline Gold */
 .btn-outline-gold {
     border: 2px solid var(--gold);
     color: var(--gold);
-    background: transparent;
-    font-weight: bold;
+    background: rgba(212, 175, 55, 0.05);
+    font-weight: 600;
+    position: relative;
+}
+
+.btn-outline-gold::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gold);
+    z-index: -1;
+    transition: left 0.4s ease;
 }
 
 .btn-outline-gold:hover {
     background: var(--gold);
-    color: var(--text-dark);
+    color: #000;
+    border-color: var(--light-gold);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+}
+
+.btn-outline-gold:hover::before {
+    left: 0;
+}
+
+.btn-outline-gold:active {
+    transform: translateY(-1px);
+}
+
+/* Кнопка успеха */
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #20c997, #17a2b8);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(40, 167, 69, 0.4);
+}
+
+/* Кнопка опасность */
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    color: white;
+    box-shadow: 0 8px 20px rgba(220, 53, 69, 0.3);
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #c82333, #bd2130);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(220, 53, 69, 0.4);
+}
+
+.btn-danger:active {
+    transform: translateY(-1px);
+}
+
+/* Кнопка информация */
+.btn-info {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    color: white;
+    box-shadow: 0 8px 20px rgba(23, 162, 184, 0.3);
+}
+
+.btn-info:hover {
+    background: linear-gradient(135deg, #138496, #117a8b);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(23, 162, 184, 0.4);
+}
+
+/* Кнопка предупреждение */
+.btn-warning {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    color: #000;
+    box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, #e0a800, #d39e00);
+    color: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(255, 193, 7, 0.4);
+}
+
+/* Кнопка Light */
+.btn-light {
+    background: rgba(240, 230, 210, 0.15);
+    color: var(--text-light);
+    border: 2px solid rgba(240, 230, 210, 0.3);
+}
+
+.btn-light:hover {
+    background: rgba(240, 230, 210, 0.25);
+    border-color: var(--text-light);
+    color: var(--text-light);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(240, 230, 210, 0.15);
+}
+
+/* Размеры кнопок */
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+}
+
+.btn-lg {
+    padding: 16px 40px;
+    font-size: 1.1rem;
+}
+
+/* Анимации кнопок */
+@keyframes buttonShine {
+    0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+    100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 /* Навигация */
@@ -282,4 +445,83 @@ body {
     padding: 5px 10px;
     border-radius: 5px;
     display: inline-block;
+}
+
+/* Курсор для интерактивных элементов */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* Переходы для элементов */
+.transition-all {
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.payment-method {
+    cursor: pointer;
+}
+
+.payment-method.active {
+    border-color: var(--gold) !important;
+    background: rgba(212, 175, 55, 0.15) !important;
+    transform: translateY(-3px);
+}
+
+.bet-option {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+    padding: 15px;
+    position: relative;
+}
+
+.bet-option:hover {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+.bet-option.selected {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+}
+
+/* Loading overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(5px);
+}
+
+/* Form controls улучшение */
+.form-control, .form-select {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(212, 175, 55, 0.2);
+    color: var(--text-light);
+}
+
+.form-control:focus, .form-select:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+    color: var(--text-light);
+}
+
+.form-control::placeholder {
+    color: rgba(240, 230, 210, 0.5);
+}
+
+.form-label {
+    font-weight: 600;
 }

@@ -1,7 +1,8 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import login, authenticate
+from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.views.decorators.http import require_POST
 from .forms import CustomUserCreationForm, CustomUserChangeForm, LoginForm
 from .models import CustomUser
 from bets.models import Bet
@@ -106,12 +107,23 @@ def edit_profile(request):
     return render(request, 'users/edit_profile.html', context)
 
 @login_required
+@login_required
 def user_bets(request):
     """История ставок пользователя"""
     bets = Bet.objects.filter(user=request.user).order_by('-created_at')
     
+    # Статистика
+    total_bets = bets.count()
+    won_bets = bets.filter(status='won').count()
+    lost_bets = bets.filter(status='lost').count()
+    pending_bets = bets.filter(status='pending').count()
+    
     context = {
         'bets': bets,
+        'total_bets': total_bets,
+        'won_bets': won_bets,
+        'lost_bets': lost_bets,
+        'pending_bets': pending_bets,
         'title': 'Мои ставки',
     }
     return render(request, 'users/bets_history.html', context)
@@ -123,3 +135,8 @@ def balance(request):
         'title': 'Мой баланс',
     }
     return render(request, 'users/balance.html', context)
+
+@require_POST
+def logout_view(request):
+    logout(request)
+    return redirect('core:home')

@@ -38,14 +38,21 @@ def match_detail(request, match_id):
     """Детальная информация о матче"""
     match = get_object_or_404(Match, id=match_id, is_active=True)
     
+    # Если это простой POST запрос со списка матчей, просто показываем форму
     if request.method == 'POST' and request.user.is_authenticated:
-        form = BetForm(request.POST)
-        if form.is_valid():
-            bet = form.save(commit=False)
-            bet.user = request.user
-            bet.match = match
-            bet.save()
-            return redirect('bets:bet_success', bet_id=bet.id)  # ← теперь работает
+        # Проверяем, есть ли данные формы
+        if 'amount' in request.POST:
+            # Это реальная отправка ставки
+            form = BetForm(request.POST)
+            if form.is_valid():
+                bet = form.save(commit=False)
+                bet.user = request.user
+                bet.match = match
+                bet.save()
+                return redirect('bets:bet_success', bet_id=bet.id)
+        else:
+            # Это просто переход со списка - показываем форму
+            form = BetForm()
     else:
         form = BetForm()
     

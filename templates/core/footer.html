@@ -1,49 +1,88 @@
-<footer class="footer mt-auto py-4 luxury-card">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-4 mb-3">
-                <h5 class="gold-text mb-3">
-                    <i class="fas fa-crown me-2"></i>VIP BET
+<footer class="footer mt-auto py-5 luxury-card">
+    <div class="container-fluid px-4">
+        <div class="row g-4">
+            <div class="col-md-4 mb-4">
+                <h5 class="gold-text mb-4 d-flex align-items-center">
+                    <i class="fas fa-crown me-2 fs-4"></i><span>VIP BET</span>
                 </h5>
-                <p class="text-light small">
+                <p class="text-light small lh-lg">
                     Премиальная букмекерская контора с лучшими коэффициентами 
-                    и эксклюзивными предложениями.
+                    и эксклюзивными предложениями для наших VIP клиентов.
                 </p>
+                <div class="social-icons mt-3">
+                    <a href="#" class="btn btn-minimal me-2" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="btn btn-minimal me-2" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="btn btn-minimal" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
             </div>
             
-            <div class="col-md-4 mb-3">
-                <h6 class="text-warning mb-3">Информация</h6>
+            <div class="col-md-4 mb-4">
+                <h6 class="text-warning mb-4 fw-bold">
+                    <i class="fas fa-link me-2"></i>Информация
+                </h6>
                 <ul class="list-unstyled">
-                    <li><a href="{% url 'core:rules' %}" class="text-light small">Правила и условия</a></li>
-                    <li><a href="#" class="text-light small">Политика конфиденциальности</a></li>
-                    <li><a href="#" class="text-light small">Ответственная игра</a></li>
-                    <li><a href="{% url 'core:support' %}" class="text-light small">Техническая поддержка</a></li>
+                    <li class="mb-3">
+                        <a href="{% url 'core:rules' %}" class="text-light text-decoration-none btn-minimal">
+                            <i class="fas fa-file-contract me-2"></i>Правила и условия
+                        </a>
+                    </li>
+                    <li class="mb-3">
+                        <a href="#" class="text-light text-decoration-none btn-minimal">
+                            <i class="fas fa-shield-alt me-2"></i>Политика конфиденциальности
+                        </a>
+                    </li>
+                    <li class="mb-3">
+                        <a href="#" class="text-light text-decoration-none btn-minimal">
+                            <i class="fas fa-exclamation-circle me-2"></i>Ответственная игра
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'core:support' %}" class="text-light text-decoration-none btn-minimal">
+                            <i class="fas fa-headset me-2"></i>Техническая поддержка
+                        </a>
+                    </li>
                 </ul>
             </div>
             
-            <div class="col-md-4 mb-3">
-                <h6 class="text-warning mb-3">Контакты</h6>
+            <div class="col-md-4 mb-4">
+                <h6 class="text-warning mb-4 fw-bold">
+                    <i class="fas fa-phone me-2"></i>Контакты
+                </h6>
                 <ul class="list-unstyled">
-                    <li class="text-light small mb-2">
-                        <i class="fas fa-envelope me-2"></i>support@vipbet.com
+                    <li class="text-light small mb-3 d-flex align-items-center">
+                        <i class="fas fa-envelope me-3 gold-text"></i>
+                        <a href="mailto:support@vipbet.com" class="text-light text-decoration-none">support@vipbet.com</a>
                     </li>
-                    <li class="text-light small mb-2">
-                        <i class="fas fa-phone me-2"></i>8-800-XXX-XX-XX
+                    <li class="text-light small mb-3 d-flex align-items-center">
+                        <i class="fas fa-phone me-3 gold-text"></i>
+                        <a href="tel:+74951234567" class="text-light text-decoration-none">+7 (495) 123-45-67</a>
                     </li>
-                    <li class="text-light small">
-                        <i class="fas fa-clock me-2"></i>Поддержка 24/7
+                    <li class="text-light small d-flex align-items-center">
+                        <i class="fas fa-clock me-3 gold-text"></i>
+                        <span>Поддержка 24/7</span>
                     </li>
                 </ul>
+                <div class="mt-3">
+                    <a href="{% url 'core:support' %}" class="btn btn-gold btn-sm w-100">
+                        <i class="fas fa-comments me-2"></i>Написать в поддержку
+                    </a>
+                </div>
             </div>
         </div>
         
         <hr class="my-4" style="border-color: rgba(212, 175, 55, 0.3);">
         
-        <div class="row">
+        <div class="row align-items-center">
             <div class="col-md-6">
-                <p class="text-light small mb-0">
-                    <i class="fas fa-exclamation-triangle me-1 text-warning"></i>
-                    Играйте ответственно. Только для лиц старше 18 лет.
+                <p class="text-light small mb-0 d-flex align-items-center">
+                    <i class="fas fa-exclamation-triangle me-2 text-warning"></i>
+                    <span>Играйте ответственно. Только для лиц старше 18 лет.</span>
                 </p>
             </div>
             <div class="col-md-6 text-md-end">
@@ -54,11 +93,17 @@
         </div>
         
         <div class="row mt-3">
-            <div class="col-12 text-center">
-                <div class="d-flex flex-wrap justify-content-center gap-3">
-                    <img src="/static/images/18plus.png" alt="18+" height="30" class="mb-1">
-                    <img src="/static/images/ssl.png" alt="SSL" height="30" class="mb-1">
-                    <img src="/static/images/pci.png" alt="PCI DSS" height="30" class="mb-1">
+            <div class="col-12">
+                <div class="d-flex justify-content-center gap-2 flex-wrap">
+                    <span class="badge bg-success">
+                        <i class="fas fa-shield-alt me-1"></i>Безопасный сервис
+                    </span>
+                    <span class="badge bg-info">
+                        <i class="fas fa-certificate me-1"></i>Лицензия МЧС
+                    </span>
+                    <span class="badge bg-warning text-dark">
+                        <i class="fas fa-lock me-1"></i>SSL Шифрование
+                    </span>
                 </div>
             </div>
         </div>

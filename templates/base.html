@@ -20,6 +20,8 @@
     <!-- Наши стили -->
     <link rel="stylesheet" href="/static/css/style.css">
     <link rel="stylesheet" href="/static/css/luxury.css">
+    <link rel="stylesheet" href="/static/css/buttons.css">
+    <link rel="stylesheet" href="/static/css/mobile.css">
     
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/static/images/favicon.ico">
@@ -59,32 +61,10 @@
     
     <!-- Наши скрипты -->
     <script src="/static/js/main.js"></script>
+    <script src="/static/js/buttons.js"></script>
     <script src="/static/js/bets.js"></script>
     
     {% block extra_js %}{% endblock %}
-    
-// Подтверждение выхода из аккаунта
-document.addEventListener('DOMContentLoaded', function() {
-    // Для десктопной версии (дропдаун)
-    const logoutLinks = document.querySelectorAll('.logout-link');
-    logoutLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            if (!confirm('Вы уверены, что хотите выйти?')) {
-                e.preventDefault();
-            }
-        });
-    });
-    
-    // Для мобильной версии
-    const logoutMobile = document.querySelector('.logout-link-mobile');
-    if (logoutMobile) {
-        logoutMobile.addEventListener('click', function(e) {
-            if (!confirm('Вы уверены, что хотите выйти?')) {
-                e.preventDefault();
-            }
-        });
-    }
-});
 </body>
 
 </html>

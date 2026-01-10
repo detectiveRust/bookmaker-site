@@ -179,3 +179,8 @@ BANK_API_KEY = os.getenv('BANK_API_KEY', '')
 
 # Site URL for callbacks
 SITE_URL = os.getenv('SITE_URL', 'http://localhost:8000')
+
+# Stripe Configuration
+STRIPE_PUBLIC_KEY = os.getenv('STRIPE_PUBLIC_KEY', 'pk_test_your_key')
+STRIPE_SECRET_KEY = os.getenv('STRIPE_SECRET_KEY', 'sk_test_your_key')
+STRIPE_WEBHOOK_SECRET = os.getenv('STRIPE_WEBHOOK_SECRET', 'whsec_test_secret')
